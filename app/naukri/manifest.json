@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Jiwa for Naukri",
+  "version": "0.9.12",
+  "minimum_chrome_version": "116",
+  "description": "Run Jiwa's application workflow in your existing Naukri session.",
+  "permissions": ["sidePanel", "scripting", "storage"],
+  "host_permissions": ["https://www.naukri.com/*"],
+  "action": { "default_title": "Open Jiwa for Naukri" },
+  "background": { "service_worker": "worker.js" },
+  "side_panel": { "default_path": "panel.html" }
+}

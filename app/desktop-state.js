@@ -18,6 +18,7 @@ const titled = {
 const hosts = new Set(["applicationframehost.exe", "explorer.exe"]);
 // Sites Jiwa opens, by the words their tab titles end with.
 const sites = {
+  "www.naukri.com": /(?:^| - )naukri\.com$/i,
   "www.youtube.com": / - youtube$|^youtube$/i,
   "www.google.com": / - google search$|^google$/i,
 };

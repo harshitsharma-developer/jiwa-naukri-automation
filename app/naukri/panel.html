@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jiwa for Naukri</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header><b>Jiwa</b><span>Naukri</span></header>
+    <main>
+      <h1>Job applications</h1>
+      <p id="candidate">Reading local candidate facts…</p>
+      <details>
+        <summary>Candidate and matching rules</summary>
+        <p id="facts"></p>
+        <p>
+          India · Last 7 days · Relevant software jobs. The skill score is
+          advisory. Essential qualifications still apply.
+        </p>
+        <label
+          >Import verified candidate JSON
+          <input id="import" type="file" accept=".json"
+        /></label>
+      </details>
+      <section>
+        <div class="line">
+          <strong id="score">0 / 20</strong><span>Confirmed</span>
+        </div>
+        <progress id="meter" value="0" max="20"></progress>
+        <p id="status" role="status">Select your signed-in Naukri tab.</p>
+        <p id="current" aria-live="polite"></p>
+        <label class="pace"
+          >Page reading time
+          <select id="pace">
+            <option value="5000" selected>5 seconds</option>
+            <option value="8000">8 seconds</option>
+            <option value="12000">12 seconds</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button id="start" disabled>Start applying</button>
+          <button id="resume" hidden>Resume</button>
+          <button id="stop" disabled>Stop</button>
+        </div>
+        <p class="hint">
+          Start opens a dedicated Naukri tab and can submit real applications.
+          Keep this panel open. Use Stop to pause.
+        </p>
+        <label class="hint"
+          ><input type="checkbox" id="background" checked /> Continue in the
+          work tab when I switch tabs</label
+        >
+        <button id="inspect" disabled>Check current job or receipt</button>
+        <p id="inspection" role="status"></p>
+      </section>
+      <details id="receipts" hidden>
+        <summary id="receiptCount">Confirmed applications</summary>
+        <ul id="receiptList"></ul>
+      </details>
+      <details id="followUp" hidden>
+        <summary id="followCount">Needs attention</summary>
+        <p>
+          These applications need a missing answer, a page check or a receipt.
+          Open a confirmation and use Check current job or receipt to verify it.
+        </p>
+        <ul id="followList"></ul>
+      </details>
+      <details id="eligibility" hidden>
+        <summary id="eligibilityCount">Eligibility review</summary>
+        <p>Jiwa could not verify a requirement before applying.</p>
+        <ul id="eligibilityList"></ul>
+      </details>
+      <details id="external" hidden>
+        <summary id="externalCount">Company-site jobs</summary>
+        <p>
+          These listings require an external application. Jiwa only applies on
+          Naukri.
+        </p>
+        <ul id="externalList"></ul>
+      </details>
+      <h2>Session activity</h2>
+      <ol id="events"></ol>
+    </main>
+    <script type="module" src="panel.mjs"></script>
+  </body>
+</html>

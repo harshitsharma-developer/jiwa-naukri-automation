@@ -562,6 +562,17 @@ function start(adapter) {
     )
       return;
     if (op === "state") return state();
+    if (windows && (op === "naukriFolder" || op === "naukriFocus")) {
+      if (!w.isFocused() || adapter.state().active || occupied())
+        return "Bring Jiwa forward and finish the current task first.";
+      if (op === "naukriFolder") {
+        const folder = path.join(app.isPackaged ? process.resourcesPath : __dirname, "naukri");
+        return (await shell.openPath(folder)) || state();
+      }
+      // Never fall through to openPage (which can start a different profile).
+      const found = await adapter.reusePage?.("https://www.naukri.com/");
+      return found ? state() : "Select the Naukri tab in your signed-in Chrome window.";
+    }
     if (op === "studio") {
       if (!w.isFocused()) return "Bring Jiwa to the front to manage tasks.";
       try {

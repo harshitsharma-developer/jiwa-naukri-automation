@@ -10,6 +10,7 @@ function verifySources(archive, project, external = []) {
   for (const dir of ["app", "assets"]) {
     for (const name of readdirSync(join(project, dir), { recursive: true })) {
       const path = join(dir, name);
+      if (path === join("app", "naukri", "profile.local.json")) continue;
       if (/(^|[\\/])(\.|__pycache__[\\/])/.test(name)) continue;
       const info = lstatSync(join(project, path));
       if (info.isDirectory()) continue;

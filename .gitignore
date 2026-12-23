@@ -37,3 +37,4 @@ desktop.ini
 __pycache__/
 
 jiwa-tests.txt
+app/naukri/profile.local.json

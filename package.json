@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node scripts/start.js",
     "test:fixtures": "node scripts/reference-data.js",
+    "test:naukri": "node --test test/naukri*.test.js && node scripts/check-naukri.js",
     "pretest": "node scripts/reference-data.js",
     "precheck": "node scripts/reference-data.js",
     "test": "node --test",
@@ -41,6 +42,7 @@
     "appId": "app.jiwa.desktop",
     "files": [
       "app/**",
+      "!app/naukri/profile.local.json",
       "assets/**",
       "!node_modules/@tesseract.js-data/eng/4.0.0/**"
     ],
@@ -67,6 +69,7 @@
       },
       "files": [
         "app/**",
+        "!app/naukri/profile.local.json",
         "assets/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-win32-*/**",
@@ -80,6 +83,7 @@
       ],
       "files": [
         "app/**",
+        "!app/naukri/profile.local.json",
         "assets/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-darwin-*/**",
@@ -104,6 +108,7 @@
       "executableName": "opensky",
       "files": [
         "app/**",
+        "!app/naukri/profile.local.json",
         "assets/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/koffi/**",
@@ -116,6 +121,11 @@
     },
     "artifactName": "Jiwa-${version}-${os}-${arch}.${ext}",
     "extraResources": [
+      {
+        "from": "app/naukri",
+        "to": "naukri",
+        "filter": ["**/*", "!*.local.json"]
+      },
       "LICENSE"
     ],
     "compression": "normal",

@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f7f9;
+  color: #142e38;
+  font: 14px/1.5 system-ui;
+  overflow-wrap: anywhere;
+}
+header,
+.line,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  background: #13333e;
+  color: white;
+  padding: 13px 18px;
+  font-size: 15px;
+}
+header b {
+  font-size: 20px;
+}
+header span {
+  border-left: 1px solid #789198;
+  padding-left: 10px;
+}
+main {
+  padding: 16px;
+  margin: auto;
+  max-width: 560px;
+}
+h1,
+h2,
+p {
+  margin: 0 0 8px;
+}
+h1 {
+  font-size: 21px;
+}
+h2 {
+  font-size: 16px;
+}
+details,
+section {
+  padding: 14px;
+  border-radius: 12px;
+  background: white;
+  margin: 12px 0 18px;
+  border: 1px solid #d6e3e7;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details p {
+  margin-top: 9px;
+}
+strong {
+  font-size: 22px;
+}
+progress {
+  width: 100%;
+  accent-color: #087759;
+}
+button {
+  border-radius: 8px;
+  border: 0;
+  padding: 10px;
+  font: inherit;
+  font-weight: 600;
+  background: #076950;
+  color: white;
+  cursor: pointer;
+  flex: 1;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#stop {
+  background: #fce9e5;
+  color: #8f2316;
+}
+input {
+  max-width: 100%;
+}
+label.hint {
+  display: block;
+  margin-bottom: 10px;
+}
+#inspect {
+  font-size: 12px;
+  padding: 7px;
+  background: #e1eef2;
+  color: #173842;
+}
+#inspection {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.pace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.pace select {
+  color: inherit;
+  background: #f4f7f9;
+  border: 1px solid #b6c8ce;
+  border-radius: 7px;
+  padding: 5px;
+}
+#current {
+  font-size: 13px;
+  color: #076950;
+  font-weight: 600;
+}
+details ul {
+  list-style: none;
+  padding: 0;
+  max-height: 280px;
+  overflow: auto;
+}
+details ul a {
+  font-weight: 600;
+  color: #0a566d;
+}
+.hint,
+li {
+  font-size: 12px;
+  color: #415761;
+}
+.hint {
+  margin: 10px 0 0;
+}
+ol {
+  padding: 0;
+  list-style: none;
+}
+li {
+  border-top: 1px solid #ccdbe0;
+  padding: 9px 0;
+  white-space: pre-wrap;
+}
+li b {
+  color: #173842;
+  display: block;
+  font-size: 13px;
+}
